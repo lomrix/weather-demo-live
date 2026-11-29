@@ -1,5 +1,9 @@
 # Report evidence check — 25 November 2026
 
+> Historical checkpoint. Current submission status and resolved handoff/lecturer
+> guidance are in [submission-release.md](submission-release.md); the final
+> requirement-by-requirement check is in [exam-requirements-audit.md](exam-requirements-audit.md).
+
 This is a bounded audit of repository evidence. It is not a completed review
 of the current Overleaf draft. The teammate's unpublished experiments and human
 observations remain unverified until their supporting records are shared.

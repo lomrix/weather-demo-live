@@ -1,3 +1,34 @@
+# Active submission contract — 29 November 2026
+
+The submitted workflow is Hamar Access Lab: saved municipal evidence → bounded
+optional local extraction → source checks → explicit scenario confirmation →
+Python graph assessment → local saved-state alerts. Human reviewers retain
+authority over source interpretation, geometry, assumptions and publication.
+
+Normal walking uses the municipal snapshot and starts without a closure.
+Official Hamar address search, 564 saved road/path names and phone-oriented
+EN/NB controls support custom journeys. Bus discovery is a dated catalogue;
+fixed driving/bus-access examples do not imply general live navigation.
+Unknown dates/access offsets/accessibility remain explicit.
+
+Acceptance: source/field support, rejection of unconfirmed simulations, path and
+weight consistency, clear unavailable/rejection outcomes, preserved alert
+qualifications and offline reproducibility. Run both readiness and release-stress
+commands in README. The six diagnostic mechanisms do not establish real-world
+accuracy, planner usefulness or model superiority.
+
+Context authority: AGENTS.md constrains development work; runtime extraction
+receives focused numbered sentences/schema, not reference answers or credentials.
+The active contract takes precedence over historical plans/status below. The
+older Codex briefing controller has a separate permission/budget scope.
+
+## Historical plan and component records
+
+The remaining sections preserve prior scope and interim status. They are not
+an instruction to complete every proposed feature or an assertion that earlier
+pending items describe the final release. Current evidence and outstanding human
+approval are in docs/submission-release.md.
+
 # Provisional problem and users
 
 Transport staff around Hamar need checkable evidence when investigating recurring road patterns and bus reliability. This direction is provisional; comparison with existing planning tools and municipal usefulness remain unresolved. The earlier funding exercise is preserved, with reproduction instructions in README.md; the earlier weather exercise files were removed and remain only in Git history.

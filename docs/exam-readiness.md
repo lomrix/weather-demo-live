@@ -1,5 +1,9 @@
 # Exam readiness — 25 November 2026
 
+> Historical checkpoint. Current submission status and resolved handoff/lecturer
+> guidance are in [submission-release.md](submission-release.md); the final
+> requirement-by-requirement check is in [exam-requirements-audit.md](exam-requirements-audit.md).
+
 This package improves the usable product and makes its claims reproducible. It
 does not certify an A grade, physical accessibility or willingness to pay.
 

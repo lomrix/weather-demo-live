@@ -1,5 +1,9 @@
 # Phone review walkthrough — 25 November 2026
 
+> Historical checkpoint. Current submission status and resolved handoff/lecturer
+> guidance are in [submission-release.md](submission-release.md); the final
+> requirement-by-requirement check is in [exam-requirements-audit.md](exam-requirements-audit.md).
+
 ## Current technical evidence
 
 PR #32 merged as `28527ac`; its Ubuntu and Windows post-merge checks both passed.
