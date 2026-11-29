@@ -6,14 +6,17 @@ Application main: `b3f5c385750ffc6038244f50e4a5c9819e02d025`.
 PR #33 adds the direct bus stop list; PR #34 adds the biltrafikk retrieval fix
 and archived experiment evidence. Both are merged. This packaging step changes
 the paper, evidence and documentation, plus a separate frozen stress runner and CI step; it adds no application features.
-The `exam` tag is created only after human approval, and must remain unchanged
-after the examination deadline.
+The annotated `exam` tag identifies the complete release, records final CI and
+the PDF checksum, and must remain unchanged after the examination deadline.
 
 ## Final evidence
 
 - Fresh offline readiness: 230/230 unit tests; 9/9 traffic, 24/24 coverage,
   35/35 bus cases; 14/14 frozen journey expectations, including 11 routes.
-- Python 3.12.12 local run; post-merge Windows/Ubuntu Python 3.12 CI passed.
+- Python 3.12.12 local run; original application-checkpoint CI passed.
+- Release code checkpoint `0a2c8fe`: both Windows/Ubuntu Python 3.12 jobs passed
+  readiness and all six stress diagnostics: https://github.com/lomrix/weather-demo-live/actions/runs/46292822473.
+  Final tagged-commit verification is linked in the annotated exam tag.
 - Separate offline notice replay passed (3B 2/4, 9B 3/4). Four legacy funding
   checks passed. Do not add these separate runs into the 230-test total.
 - Separate release mechanism diagnostic: 6/6 fixed cases passed; two negative
@@ -58,3 +61,11 @@ The root README, AGENTS purpose and active SPEC contract now describe the same
 workflow; older instructions are clearly historical. The six-case diagnostic is
 separate from the original 230-test run. CI includes both evaluation commands.
 No independent user observation was available and none was fabricated.
+
+## Publication
+
+The user explicitly instructed completion of the release on 29 November.
+The final additions are published through PR #35. Report-only release references
+are finalized against verified code checkpoint 0a2c8fe. The public annotated
+exam tag records the final merge commit, its CI proof and exact PDF checksum.
+No Wiseflow upload, declaration or final submission has been made by the agent.

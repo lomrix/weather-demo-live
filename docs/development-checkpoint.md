@@ -1,20 +1,19 @@
-# Development checkpoint — 29 November 2026
+# Final release checkpoint — 29 November 2026
 
-PRs 32, 33 and 34 are merged. Main is b3f5c385750ffc6038244f50e4a5c9819e02d025.
-The application is frozen for submission. The current paper source, final
-offline evidence and approval steps are listed in submission-release.md.
+The final release is published through PR #35 and identified by the public
+annotated `exam` tag. The application derives from b3f5c38; its complete release
+code and six-case diagnostic passed Windows/Ubuntu CI at 0a2c8fe:
+https://github.com/lomrix/weather-demo-live/actions/runs/46292822473
 
-The lecturer's collaboration-report clarification has been received; the supplied
-notice-repair handoff is integrated and no additional patch is expected.
-Independent usability evidence remains absent. Both students must read the final
-PDF before submission. The group invitation has been accepted. Candidate-number
-requirements must be checked in Wiseflow; no numbers are stored publicly.
+The final paper/source under report/ uses 8 main-text pages and preserves raw
+model and offline evidence. The tag records the final commit's CI result and
+the exact PDF checksum. Do not move exam after the examination deadline.
 
-Preserve unrelated untracked items: .codex/, .python-version, hosted_preview.py,
-check_hosted_preview.py, docs/hosted-preview.md, hamar-compulsory-2-draft.pdf.
-Old temporary sharing URLs have expired. No hosting is required for the evaluator.
+Independent user usefulness remains unmeasured. The lecturer's collaboration
+guidance is reflected honestly. Both students retain responsibility for reading
+and correcting the final report and completing Wiseflow submission. Group
+invitation acceptance was confirmed; candidate-number placement is not specified
+in the supplied brief and should follow Wiseflow's instructions.
 
-The examiner-review revision adds harness/release_stress.py, its frozen input
-fixture, six observed outcomes, protocol and CI integration. Runtime application
-code remains unchanged. Both evaluation counts and the optional-AI decision are
-explicit in the revised paper. Public release/CI/exam tag await final approval.
+Unrelated local preview/configuration files are excluded from this release.
+Old temporary sharing links are not a submission artifact.

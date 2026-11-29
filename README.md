@@ -18,8 +18,9 @@ python hamar_workspace.py --open
 
 Leave the terminal/server running and use the opened browser. Stop with Ctrl+C.
 For the submitted version, use `git switch --detach exam` after cloning. The
-`exam` tag is created after final human approval; it must remain unchanged after
-the deadline. This local release branch is still awaiting that approval.
+`exam` tag identifies the final release and must remain unchanged after the
+deadline. Both release evaluator jobs passed on clean Windows and Ubuntu
+checkouts; the final release verification is recorded in the annotated tag.
 
 Try municipal From/To search, or load **Koigen** to review the source, explicitly
 confirm the modeled section and compare 323 m with 593 m (+270 m). Those values

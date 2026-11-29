@@ -34,7 +34,7 @@ it does not turn software checks into independent physical or user validation.
 | Architecture/context/stages/autonomy as built | Met | §2: distinct coding-agent versus runtime authority, durable AGENTS/SPEC context, focused sentences/schema, recall trade-off, automatic stages. Active context and README now precede separately labelled historical components. |
 | Reflection on better specification and human judgment | Met | §6: unknowns/attribution first, semantic references, fresh notices, review time and human interpretation of unmappable source claims. |
 | Public repository URL | Met | Paper references public lomrix/weather-demo-live repository; public API access verified. |
-| Submission commit tagged `exam`, unchanged after deadline | Pending final approval | Existing tag absent at audit. Create only after final paper is approved and committed; verify remote tag target. |
+| Submission commit tagged `exam`, unchanged after deadline | Final release requirement | The annotated `exam` tag identifies the completed release; verify its remote target and retain it unchanged after the deadline. The tag records final CI and the PDF hash. |
 | Repository has context, evaluation harness/test set and reproduction README | Met | AGENTS/SPEC, context files, frozen cases/runner, current normal/evaluation commands. Final packaging updates README. |
 | NeurIPS preprint template; no checklist; English | Met | Supplied neurips_2025 style with `[preprint]`; rendered PDF inspected; no NeurIPS checklist. |
 | 7–8 main-text pages, excluding references/appendices | Met | Final build assertion requires references to start on page 9: 8 main pages. No margins/font shrink or artificial blank main pages. |
@@ -75,5 +75,6 @@ records a quotation-only ablation, positive control, refusal/confirmation
 continuation and backend pause. README and active context have been consolidated;
 older procedures are retained as historical records. No user study is added: the
 group confirmed none is available today. Usefulness remains a hypothesis, not a
-requirement marked passed by prose. Final human review, remote publication/CI and
-the exam tag remain pending.
+requirement marked passed by prose. The code/diagnostic checkpoint passed both remote jobs: https://github.com/lomrix/weather-demo-live/actions/runs/46292822473.
+The completed annotated exam tag records final publication verification. Human
+editorial responsibility and actual Wiseflow submission remain with the students.

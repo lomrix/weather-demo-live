@@ -14,7 +14,7 @@
    both evaluators. Historical procedures are preserved separately.
 5. The editorial prompt excerpt was replaced with the actual challenge to assess
    submitted evidence independently of invested effort. Future work remains short.
-6. Verification: 6/6 diagnostics, an independent rerun of the diagnostic, 40 focused
+6. Verification: 6/6 diagnostics, a separate rerun of the diagnostic, 40 focused
    existing checks, YAML parsing, whitespace checks, PDF render/page/attachment
    checks. The earlier full 230-test run remains distinct, not rerun or inflated.
 7. No user study was available. Planner usefulness and willingness to pay remain
@@ -24,6 +24,7 @@ Use Hamar-Access-Lab-White-Paper-v2.pdf for the new review. The earlier package 
 preserved under previous-review/. The canonical PDF and source ZIP are updated.
 The paper remains 8 main pages, 12 total, with three evidence attachments.
 
-Publication is still pending: both students read/correct the PDF, then approve
-the commit/push and immutable exam tag. Verify the final published CI before
-submitting. No Wiseflow submission or declaration has been performed.
+The release code checkpoint passed both remote jobs: https://github.com/lomrix/weather-demo-live/actions/runs/46292822473.
+The final public annotated exam tag records the completed commit/CI/PDF identity.
+Both students must still read/correct the report and perform their Wiseflow
+submission. No submission or declaration has been performed by the agent.
