@@ -1,0 +1,102 @@
+ERROR: Wrong SIRI namespace or envelope
+ERROR: Malformed XML
+ERROR: DOCTYPE and entity declarations are not allowed
+ERROR: Provider service status is false
+ERROR: Live cooldown active until 2026-11-29T15:33:02.561403+00:00
+ERROR: Duplicate selected journey identity
+ERROR: Duplicate selected call identity
+ERROR: Malformed timezone-bearing ExpectedDepartureTime
+ERROR: Cancellation must be boolean
+ERROR: Mismatched selected quay name
+ERROR: Invalid service date
+ERROR: HTTP 429
+ERROR: HTTP 429
+ERROR: Live cooldown active until 2026-10-27T15:02:20+00:00
+ERROR: Wrong SIRI namespace or envelope
+ERROR: HTTP 429
+ERROR: Live cooldown active until 2026-10-27T08:02:00+00:00
+ERROR: HTTP 429
+ERROR: Live cooldown active until 2026-10-27T08:03:00+00:00
+ERROR: synthetic output failure
+ERROR: HTTP 503
+ERROR: timed out
+ERROR: Redirect rejected
+ERROR: Response body exceeds 5 MiB
+ERROR: Replay response file could not be read
+ERROR: Local lock is held; retry after the current run releases it
+{"mode": "dry-run", "endpoint": "https://api.entur.io/realtime/v1/rest/et?datasetId=INN&maxSize=100", "headers": {"ET-Client-Name": "lomrix-weather-demo-live", "Accept": "application/xml"}, "scope": "one bounded INN first page; six selected public quays", "request_limit": 1, "size_limit_bytes": 5242880, "timeout_seconds": 20, "destination": "<repository>\\out\\bus-collection-verification\\checks-fmnfb027\\dry-root", "network_calls": 0, "filesystem_mutations": 0}
+PASS: dry-run-no-network-or-files
+PASS: cli-default-dry-run
+PASS: cli-impossible-timestamp
+RUN_DIRECTORY <repository>\out\bus-collection-verification\checks-fmnfb027\valid\output\run-ip76hf7e
+PASS: valid-replay-and-projection
+RUN_DIRECTORY <repository>\out\bus-collection-verification\checks-fmnfb027\format-one\output\run-ono8ykkl
+RUN_DIRECTORY <repository>\out\bus-collection-verification\checks-fmnfb027\format-two\output\run-a33appck
+PASS: formatting-variation
+RUN_DIRECTORY <repository>\out\bus-collection-verification\checks-fmnfb027\wrong-envelope\output\run-gh9xja0h
+PASS: wrong-envelope
+RUN_DIRECTORY <repository>\out\bus-collection-verification\checks-fmnfb027\malformed\output\run-lp4pdkuu
+PASS: malformed
+RUN_DIRECTORY <repository>\out\bus-collection-verification\checks-fmnfb027\doctype\output\run-9snkesnw
+PASS: doctype
+RUN_DIRECTORY <repository>\out\bus-collection-verification\checks-fmnfb027\failed-status\output\run-f9itxld9
+PASS: failed-service-status
+PASS: failed-delivery-status
+PASS: delivery-error
+RUN_DIRECTORY <repository>\out\bus-collection-verification\checks-fmnfb027\empty\output\run-ullwfs6g
+PASS: empty-selection
+RUN_DIRECTORY <repository>\out\bus-collection-verification\checks-fmnfb027\unselected-missing-name\output\run-zgwj7kvo
+PASS: unselected-missing-stop-name
+RUN_DIRECTORY <repository>\out\bus-collection-verification\checks-fmnfb027\unselected-missing-metadata\output\run-isbc3c1f
+PASS: unselected-missing-journey-metadata
+RUN_DIRECTORY <repository>\out\bus-collection-verification\checks-fmnfb027\live\run-qs__mwtu
+PASS: mocked-live-single-request
+RUN_DIRECTORY <repository>\out\bus-collection-verification\checks-fmnfb027\cooldown\run-3nvks4nk
+RUN_DIRECTORY <repository>\out\bus-collection-verification\checks-fmnfb027\cooldown\run-kmshi1hz
+PASS: cooldown-blocks-second-request
+RUN_DIRECTORY <repository>\out\bus-collection-verification\checks-fmnfb027\replay-cooldown\run-okix6njk
+PASS: replay-does-not-consume-cooldown
+RUN_DIRECTORY <repository>\out\bus-collection-verification\checks-fmnfb027\arrival-only\output\run-i5dj8pob
+PASS: missing-and-arrival-only-times
+RUN_DIRECTORY <repository>\out\bus-collection-verification\checks-fmnfb027\reject-duplicate\output\run-px7r2bq3
+PASS: duplicate-journey
+RUN_DIRECTORY <repository>\out\bus-collection-verification\checks-fmnfb027\reject-duplicate\output\run-3rm4muah
+PASS: duplicate-call
+RUN_DIRECTORY <repository>\out\bus-collection-verification\checks-fmnfb027\reject-expecteddeparturetime\output\run-zx327zs8
+PASS: bad-time
+RUN_DIRECTORY <repository>\out\bus-collection-verification\checks-fmnfb027\reject-boolean\output\run-he9cg69j
+PASS: bad-cancellation
+RUN_DIRECTORY <repository>\out\bus-collection-verification\checks-fmnfb027\reject-mismatched\output\run-sr68g0iq
+PASS: bad-quay-name
+RUN_DIRECTORY <repository>\out\bus-collection-verification\checks-fmnfb027\reject-service-date\output\run-6ly3r66s
+PASS: bad-date
+RUN_DIRECTORY <repository>\out\bus-collection-verification\checks-fmnfb027\canaries\output\run-kjao6r27
+PASS: discarded-source-canaries
+PASS: provider-metadata-canaries
+RUN_DIRECTORY <repository>\out\bus-collection-verification\checks-fmnfb027\transport-failure\run-z_o5wlp4
+PASS: http-429-no-retry
+RUN_DIRECTORY <repository>\out\bus-collection-verification\checks-fmnfb027\moving-retry\run-bn739abs
+RUN_DIRECTORY <repository>\out\bus-collection-verification\checks-fmnfb027\moving-retry\run-3mpjefib
+PASS: moving-retry-after-receipt
+RUN_DIRECTORY <repository>\out\bus-collection-verification\checks-fmnfb027\received-invalid\run-148juse2
+PASS: received-invalid-preserves-metadata
+PASS: actual-transport-body-limit
+RUN_DIRECTORY <repository>\out\bus-collection-verification\checks-fmnfb027\retry-after\seconds\run-cebmbl_2
+RUN_DIRECTORY <repository>\out\bus-collection-verification\checks-fmnfb027\retry-after\seconds\run-varlju60
+RUN_DIRECTORY <repository>\out\bus-collection-verification\checks-fmnfb027\retry-after\http-date\run-red1zz33
+RUN_DIRECTORY <repository>\out\bus-collection-verification\checks-fmnfb027\retry-after\http-date\run-qqxj1ycj
+PASS: retry-after-delay-and-date
+RUN_DIRECTORY <repository>\out\bus-collection-verification\checks-fmnfb027\publication\prior\run-6hy0w8p2
+RUN_DIRECTORY <repository>\out\bus-collection-verification\checks-fmnfb027\publication\failed\run-1_ah785k
+PASS: publication-failure-preserves-prior
+RUN_DIRECTORY <repository>\out\bus-collection-verification\checks-fmnfb027\transport-errors\503\run-0zr0ijcw
+RUN_DIRECTORY <repository>\out\bus-collection-verification\checks-fmnfb027\transport-errors\timeout\run-ku8mtzd1
+RUN_DIRECTORY <repository>\out\bus-collection-verification\checks-fmnfb027\transport-errors\redirect\run-ot57nffa
+RUN_DIRECTORY <repository>\out\bus-collection-verification\checks-fmnfb027\transport-errors\body-limit\run-8yg_mr9i
+PASS: bounded-live-failures
+RUN_DIRECTORY <repository>\out\bus-collection-verification\checks-fmnfb027\missing-replay\output\run-490tj867
+PASS: missing-replay-input
+RUN_DIRECTORY <repository>\out\bus-collection-verification\checks-fmnfb027\held-lock\run-i3fv9wwr
+PASS: held-lock-no-request
+PASS: 35/35 offline cases; zero model/live requests
+<repository>\out\bus-collection-verification\checks-fmnfb027\summary.json

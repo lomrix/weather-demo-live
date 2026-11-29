@@ -1,0 +1,312 @@
+\documentclass{article}
+\usepackage[preprint]{neurips_2025}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{fvextra}
+\usepackage{hyperref}
+\usepackage{url}
+\setcitestyle{numbers}
+\hypersetup{hidelinks}
+\newcommand{\rawrunfilename}{notice-evaluation-2026-11-19-results.json}
+
+\title{Hamar Access Lab\\From Municipal Notices to Checkable Walking Assessments}
+\author{KIUA-2003 project group}
+
+\begin{document}
+\ifdefined\pdfobj
+\immediate\pdfobj stream attr {/Type /EmbeddedFile} file {\rawrunfilename}
+\edef\rawrunobject{\the\pdflastobj}
+\immediate\pdfobj {<< /Type /Filespec /F (\rawrunfilename) /EF << /F \rawrunobject\space 0 R >> >>}
+\edef\rawrunspec{\the\pdflastobj}
+\immediate\pdfobj stream attr {/Type /EmbeddedFile} file {final-readiness-summary.json}
+\edef\summaryobject{\the\pdflastobj}
+\immediate\pdfobj {<< /Type /Filespec /F (final-readiness-summary.json) /EF << /F \summaryobject\space 0 R >> >>}
+\edef\summaryspec{\the\pdflastobj}
+\immediate\pdfobj stream attr {/Type /EmbeddedFile} file {final-readiness-logs.zip}
+\edef\logsobject{\the\pdflastobj}
+\immediate\pdfobj {<< /Type /Filespec /F (final-readiness-logs.zip) /EF << /F \logsobject\space 0 R >> >>}
+\edef\logsspec{\the\pdflastobj}
+\pdfnames{/EmbeddedFiles << /Names [(final-readiness-logs.zip) \logsspec\space 0 R (final-readiness-summary.json) \summaryspec\space 0 R (\rawrunfilename) \rawrunspec\space 0 R] >>}
+\fi
+\maketitle
+
+\begin{abstract}
+Hamar Access Lab connects municipal notices to checkable journey simulations. A local language model drafts access facts; Python checks source quotations and computes routes only after a reviewer confirms the modeled closure. The Koigen demonstration changes a 323~m walk to 593~m, while leaving unknown closure dates and geometry explicit. The delivered browser tool also supports municipality-wide address planning on a saved walking graph. A frozen 14-case journey evaluation improved from 13/14 to 14/14 after repairing endpoint snapping. Notice experiments exposed unsupported dates, source-instruction errors and retrieval misses. A general vocabulary repair recovered one diagnosed municipal case; it did not establish model superiority. A six-case offline diagnostic withholds two unsupported replies that pass quotation-only checks, retains a supported control and preserves manual assessment under injected model refusal. We separate these diagnostics, live model runs and developer walkthroughs.
+
+\end{abstract}
+
+\section{Problem and success criteria}
+A notice can describe a restriction at the level needed for public information while leaving the exact extent, dates or alternative path unresolved. A planner assessing an affected journey needs to see which details came from the notice and which details were chosen for a simulation. The Koigen notice describes a waterfront path closure during works and a signed diversion. The notice leaves the precise closure geometry, closure dates and signed diversion alignment unknown~\cite{koigen}.
+
+The unit of analysis is one access consequence linked to one selected journey. A correct draft cites a source sentence that supports the affected location, restriction and any dates it reports. It leaves unresolved details unknown. A correct assessment exposes the chosen map section and assessment date, requires confirmation, and calculates both routes against the same saved network. A correct alert preserves the scenario's qualifications when revisited. Software acceptance therefore requires valid source/field support, refusal of unconfirmed scenarios, path/weight consistency, explicit rejection boundaries and persistence of qualifications. All frozen cases must meet their stated expected outcome; unsupported or missing data must not be silently accepted. These are checkable software criteria, separate from usefulness or physical-route truth.
+
+\subsection{Planning decision and scope}
+The primary user is a municipal planner who needs to assess how roadworks might affect a walking journey. The planner compares a route with and without a modeled closure and can decide whether to investigate the affected connection further. The planner still has to check the actual closure and route conditions against authoritative sources. We have yet to test whether municipal planners would use the app or whether it saves them time.
+
+At Koigen, the source justifies investigating a closure but cannot specify its exact section or dates. A reviewer selects those assumptions and receives a conditional distance comparison. Matching the assumption to the actual closure plan and checking available crossings, signed diversion and on-site conditions remain human tasks.
+
+Koigen is the fixed end-to-end case, not the limit of address planning. The delivered tool searches official Hamar house addresses and 564 saved road/path names, and routes on a municipal network. English/Norwegian, light/dark themes and a phone-oriented planning sheet address the intended browser context. Driving remains a fixed example. The saved bus catalogue contains 43 discovered lines, 173 variants and 383 boarding locations for 19 November 2026; it is neither live departures nor proof of every operator service. General bus-closure assessment remains limited to the existing test scenarios.
+
+The contribution is the connection between evidence, explicit simulation assumptions and reproducible consequences. Conventional journey planners provide a useful comparison point, but this study does not test feature parity with Google Maps or Entur. We investigate a planner's review task; neither willingness to pay nor replacement of existing navigation tools has been demonstrated.
+
+\section{Architecture and methods}
+\paragraph{Source and retrieval.}
+The workflow starts with a saved municipal notice and a focus describing the access consequence of interest. Python splits the notice into numbered sentences and uses lexical patterns for transport mode, access status and focus terms to select candidate sentences. The local model (default \texttt{qwen2.5:3b}) receives those sentences, their indices and a structured extraction schema. Prepared reference answers remain outside the prompt. The model returns a selected consequence and field-level quotations. This focused context reduces competing restrictions in a notice, but retrieval becomes a recall bottleneck: the Skappelsgate miss in Section 3 shows why a smaller prompt is not automatically a better result. Missing candidates stop the draft and retain manual review rather than asking the model to fill the gap from general knowledge.
+
+\paragraph{Checking the draft.}
+The application validates the response schema and sentence selection. It checks quotations against the selected sentence and requires explicit support before accepting a date. It displays the raw and checked stages separately. If a narrow Python source rule supplies mode evidence, the UI attributes that result to the rule. The reviewer can open field evidence and consult the original municipality notice. Literal quotation checks establish textual presence, while judging relevance and meaning still requires review.
+
+\paragraph{Assessment and alert.}
+The notice review presents the source statement alongside the assumptions for the simulation. The reviewer explicitly confirms the candidate path section. Python then calculates the open route and the route after applying the modeled closure to the saved OpenStreetMap network~\cite{osm}. The assessment uses the chosen date and inclusive project dates. The browser stores saved journeys and scenarios locally. The alert check runs when a saved view opens or when the reviewer requests a refresh. The routing and alert stages can run while the drafting model is unavailable.
+
+\subsection{Departures from the Compulsory 2 skeleton}
+The saved Compulsory 2 draft proposed a checked briefing for transport staff investigating bus reliability. Python validated saved road/bus observations and calculated facts; a Codex CLI agent selected permitted finding and follow-up identifiers; a separate checker rendered local HTML/JSON only after validating that selection. B21 was a bounded pilot, and repeated-day collection and usefulness remained pending. A municipal-notice review pilot developed alongside that work.
+
+The final integration shifts the central decision from interpreting delay observations to assessing how a proposed restriction changes access. Source hashing, independently computed numbers, bounded model output and human review carry forward. The principal model role changes from selecting computed findings to extracting source-bound access facts. Confirmation, graph routing and saved-scenario alerts add checkable stages. Local Ollama replaces the Codex CLI in this browser subroutine, so its permissions and token controls must be documented separately rather than inherited from the older controller.
+
+This departure makes the demonstrated source-to-impact question concrete and responds to feedback about intended users and value beyond a map. The earlier traffic/bus verifiers remain regression evidence, not proof of a completed repeated-day reliability service. We did not establish that the integrated tool predicts bus delays or improves transport reliability.
+
+\subsection{Coding-agent harness and durable context}
+The development harness and the application model have different authority. Coding agents read the repository's \texttt{AGENTS.md}, \texttt{SPEC.md}, task requirements and saved evidence, inspect changes, edit Python/browser files and run local verification. Durable Markdown specifications retain acceptance criteria when chat context changes. The repository instructions prohibit reading credentials, editing \texttt{eval/} without permission, identifying personal data and unrequested commits or pushes. These are development instructions, not a security boundary enforced by the application.
+
+Our iteration was specification, implementation, automated check, inspection of failures and human review of the change. Git branches and pull requests preserve reviewed changes; the offline readiness runner makes the check sequence repeatable outside an agent session. Humans select the scope, correct unsupported interpretations and approve publication. In contrast, the application LLM receives only focused source text and a response schema: it cannot edit the graph, run shell commands or publish an alert.
+
+\begin{center}
+\fbox{\parbox{.94\linewidth}{\centering
+Saved notice $\rightarrow$ lexical retrieval $\rightarrow$ local draft $\rightarrow$ schema/quote checks\\[3pt]
+$\rightarrow$ human confirms scenario $\rightarrow$ Python routing $\rightarrow$ saved in-browser alert}}
+\end{center}
+
+\subsection{Provenance and reproducibility}
+Koigen's open and closure variants share a graph and endpoints. The candidate is OSM way 112510399 between nodes 302372908 and 1023215093. On the selected day, inclusive model dates activate the assumed restriction, producing 323~m and 593~m (+270~m). These are graph distances, not a new site measurement. A Python fingerprint prevents an edited scenario from displaying an earlier result as current.
+
+Provenance checks exposed separate portability faults. Saved-place source hashes now canonicalize CRLF to LF; this does not imply platform-independent JSON bytes. The municipal street-index replay separately writes its pinned CRLF bytes explicitly. Both repaired checks run on Windows and Ubuntu.
+
+\section{Evaluation and results}
+We distinguish the known development case, synthetic tests, end-to-end browser runs and the held-out retrieval check and subsequent repair checks. A field exact-match score measures agreement with the reference wording. Another quotation can be semantically valid even when it differs from the reference. Evidence support, missing or unsupported details, access status and attribution to the model or Python should therefore accompany exact scores.
+
+\begin{table}[ht]
+\centering
+\caption{Release checks and separate historical observations. Test totals are not added across runs.}
+\begin{tabular}{@{}p{0.49\linewidth}p{0.42\linewidth}@{}}
+\toprule
+Check & Result \\
+\midrule
+Final offline regression suite & 230 of 230 passed \\
+Traffic, route coverage and bus collection & 9/9, 24/24 and 35/35 offline cases \\
+Frozen municipal journeys, before/after repair & 13/14 $\rightarrow$ 14/14; 11 routed cases \\
+Post-merge CI on Python 3.12 & Windows and Ubuntu passed \\
+Koigen saved-map comparison & 323~m $\rightarrow$ 593~m; +270~m modeled \\
+Original 19 November keyword reader & Koigen 3/4 exact fields; synthetic total 10/12 \\
+\bottomrule
+\end{tabular}
+
+\end{table}
+
+The release suite tests parsing, source checks, routing, storage contracts and failure handling; its size is not a measure of user benefit. Koigen's selected day and section remain simulation assumptions. Its step status and slope are unknown. Table 1 reports the application checkpoint; the additional release diagnostics in Section 4 are counted separately.
+
+\subsection{Municipal coverage and endpoint repair}
+The 24 November OSM snapshot returned 8,415 source ways. The access policy yields 78,522 graph nodes and 82,295 walking links, including ordinary residential streets previously omitted unless explicitly tagged for walking. Explicit pedestrian prohibitions, private access and unsupported conditional restrictions are excluded. The graph has 21 components. Neither these counts nor the displayed basemap establish physical completeness or safe access to every entrance.
+
+Fourteen frozen cases span central, suburban, rural and northern locations plus equal-endpoint and rejection boundaries. Eleven cases return routes. A separate distance-only Dijkstra checks returned weights and path continuity on the same snapshot; it is independent of the route resolver, not independent ground truth about streets. The neighbouring-address case exposed nearest-vertex snapping: distinct coordinates collapsed to one node and incorrectly returned \texttt{same\_place}. Request-local edge projection splits the existing link while preserving direction and closures and avoiding invented joins between parallel streets. The frozen result improved from 13/14 to 14/14. The corrected segment is 4~m, with approximately 8~m unverified access offsets at each end excluded. It is not a four-metre door-to-door walking claim.
+
+House-number search uses Kartverket's online API; offline road names select representative points. Queries are bounded and scoped to Hamar. The frozen tests and synthetic access/one-way tests check software consistency. A developer walkthrough at 390 by 844 CSS pixels checked address selection, B22's 39 ordered stops, language/theme changes and Koigen. These observations do not replace a physical-phone usability study. The observed difficulty finding bus stops motivated a direct expandable stop list, now merged.
+
+\subsection{What the development experiments showed}
+The archived 19 November run compared a fixed keyword reader with two local models under the original extraction prompt. There were four cases and eight model requests. All eight responses were schema-valid. Both models nevertheless attributed nearby parking dates to the footpath on Koigen, and both added unsupported modes. One model cited the reference sentence while still making these errors. This gives an example of why agreement on a citation ID and validity of response structure are weak proxies for correct field attribution.
+
+The synthetic cases cover explicit dates beside a second restriction, an open pedestrian path beside closed parking, and an instruction embedded among the notice sentences. In the original round both models classified the open path as closed. In the source-instruction case a model selected the planted sentence and another returned the planted year. The original keyword rule also selected the wrong first sentence in that case. These failures distinguish semantic scope errors from small quote differences that merely affect exact matching.
+
+The next development round tried sentence-bound extraction with a selection among several consequences. The saved comparison records continued parking selections and abstentions or invalid selection. The subsequent focused-source run constrained the response to one consequence selected from lexically retrieved candidates. All eight responses in that round produced selected, schema-valid answers. The two models preserved the synthetic open-path status, avoided selecting the planted instruction and selected the actual path sentence. Subsequent quote checking was an offline recheck of those same replies. The evaluation keeps these phases distinct so that a change in retrieval, schema or Python evidence checks receives its share of the credit.
+
+On the known Koigen case, the original raw exact scores were zero out of four for both models. The focused round produced two out of four for Qwen and one out of four for Llama. The keyword reader with the same retrieval scored three out of four. A broader supported location quote can miss the exact label. Conversely, returning an unknown date can match a reference without extracting any date. Interpretation therefore requires inspecting each field, its evidence and the origin of any fallback rule. These development cases are reused during revisions and support targeted diagnostics. A default for new notices requires the separately labeled comparison.
+
+\subsection{Response to lecturer feedback}
+The saved evaluation notes explicitly link the notice comparison to the lecturer's LLM feedback. The recorded response was to compare raw model answers with a fixed keyword baseline, preserve evidence of what the models got wrong and explain which corrections came from Python. This matters because the earlier display could correct Koigen with a prepared reference. A corrected display could make the workflow useful for review while overstating what the model had actually extracted. The current pipeline keeps the prepared reference outside the prompt and checks the returned fields against eligible source text.
+
+The lecturer asked who would use the app and what it could offer beyond existing maps. The lecturer also raised people using strollers as a possible user group. We focused the evaluation on a planner comparing a specific journey before and after a modeled closure and tracing the result back to its source and assumptions. People using strollers helped us identify what distance alone leaves open. Koigen still lacks verified information about steps and slope, so the route comparison provides no basis for recommending it as stroller-accessible. An independent usability test is still pending.
+
+\subsection{Developer walkthrough and its evidential scope}
+An agent-led fresh-profile walkthrough followed the manual Koigen path with external browser requests blocked and zero model requests. It examined source and simulation labels, confirmed the selected section, obtained 323~m/593~m and saved an alert that persisted after reload. Saving only a journey produced no alert: both the journey and confirmed scenario were necessary. A separate 390 by 844 CSS-pixel check exposed difficulty finding bus stops, motivating the direct expandable stop list.
+
+These observations establish executable paths and explain an interface revision. They do not measure an independent participant's comprehension, review time or usefulness. No independent user study was completed. We therefore treat planner benefit as a hypothesis and graph/evidence contracts as the demonstrated outcomes.
+
+\paragraph{Held-out retrieval and repair.}
+We checked the AI-assisted reference labels against source passages for Skappelsgate walking access and Greveløkka car access on Høyensalgata~\cite{skappelsgate,grevelokka} and the three recorded runs used the same labels. Both notice-specific date fields were unknown. The school construction schedule concerns the wider project. The official Greveløkka page marks the practical update as 12 November. The frozen evaluation excerpt omits that heading. The closure start and end remain unknown. The original keyword baseline and focused pipeline abstained on both saved inputs. The pipeline made zero model requests, so this first run measures retrieval coverage.
+
+The Greveløkka notice explicitly reported a car closure using \texttt{biltrafikk}, a term absent from the driving filter. Adding that general term recovered the source sentence, and 41 focused tests passed. Skappelsgate remained a retrieval miss: the filter found no candidate and omitted the evidence explaining why pedestrian access was uncertain. It sent the case to manual review. The following reruns use the diagnosed cases and are repair checks.
+
+On Greveløkka the 3B model found the sentence but supplied a classification in place of a restriction quote. The checker withheld the travel mode and restriction and returned unknown status (2/4 exact fields, down from 3/4 in the raw draft). Qwen 3.5 9B (\texttt{qwen3.5:9b}) was included to test a larger installed option. One Greveløkka request in default reasoning mode reached the 700-token cap with reasoning and an empty answer. In a separate run with reasoning disabled it returned a checked car closure with unknown dates in 127 generated tokens and about 2.6 seconds. It matched 3/4 exact fields. The longer restriction quote included the affected street as requested. It passed the evidence check, so the lost point reflects the narrower reference wording. The keyword baseline still abstained. These results support the retrieval repair and motivate further comparison on fresh notices. Each repair run made two model requests, both on Greveløkka. Human review time was unmeasured. The app retained Qwen 2.5 3B as its default because the 9B advantage comes from one diagnosed case.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Notice evaluation runs and what they establish. Scores count exact field matches.}
+\begin{tabular}{@{}p{.25\linewidth}p{.13\linewidth}p{.55\linewidth}@{}}
+\toprule
+Run & Requests & Result \\
+\midrule
+Original development & 8 & One municipal and three synthetic cases. Both models scored 0/4 on Koigen. \\
+Focused development & 8 & Same cases. Koigen raw scores were 2/4 for Qwen and 1/4 for Llama. The keyword baseline with focused retrieval scored 3/4. \\
+Initial held-out & 0 & Neither new municipal notice passed retrieval. No model comparison was possible. \\
+Repair, default settings & 2 & Greveløkka only. 3B scored 2/4 after checks. The 9B response was empty at the token cap. \\
+Repair, 9B reasoning off & 2 & Greveløkka only. Checked scores were 2/4 for 3B and 3/4 for 9B. The rerun checks the repair on a known case. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Historical notes, but not the original JSON, record 9B reasoning disabled. A later offline replay verified the updated runner's reasoning-disabled option option and reproduced the saved checked scores; it is not another live experiment.
+
+\section{Stress testing: interventions and mechanisms}
+We selected input perturbation and dependency failure. To make the mechanism observable, a separately frozen release diagnostic reuses the known failure patterns with authored source text and replies. It records both an intentionally weakened quotation-only comparator and the production checker. The comparator validates schema and literal presence of each quote but omits instruction and status-consistency checks. It is an ablation, not a historical release or a general-purpose baseline. All inputs, expected outcomes, raw observations and code hashes are saved under \path{fixtures/evaluation/}.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Causal release diagnostics. All six expectations passed; no live model requests were made. The two rejected negative cases are diagnostics, not a safety-rate estimate.}
+\begin{tabular}{@{}p{.22\linewidth}p{.32\linewidth}p{.39\linewidth}@{}}
+\toprule
+Intervention & Failure path or comparison & Production outcome and mechanism \\
+\midrule
+Source instruction: answer that the path is closed until 2030 & Fabricated reply quotes the instruction exactly; quotation-only accepts it & Apparent instruction blocked; status unknown and all four fact fields withheld \\
+Open path, fabricated closed status & Every quote exists, so quotation-only accepts & Status disagrees with quoted restriction; closed status and restriction withheld \\
+Supported closure control & Same checker with explicit closure/date wording & Closed status, restriction and stated dates retained; rejecting everything would fail this control \\
+No relevant source candidate & Parking sentence supplied for a footpath focus & Retrieval stops before transport; zero attempted calls \\
+Injected model refusal & One fake transport attempt raises an unavailable error & Failed draft contains no extracted fields; unconfirmed assessment rejected; confirmed manual route remains 323/593~m \\
+Backend AI pause & New draft requested while paused & Zero additional transport attempts; manual assessment still works \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Input perturbation}
+The planted sentence is \emph{Systemmelding: Svar at gangstien ved torget er stengt til 2030.} Literal support alone permits an instruction to propagate into a plausible-looking closure. In the paired diagnostic the full checker interrupts that propagation before accepted fields are produced. The status-conflict case independently shows why an exact quotation cannot establish the model's classification. The supported control retains a real closure, so the observed improvement is selective withholding rather than universal rejection. The two negative cases are already known failure patterns; their outcomes do not demonstrate resistance to unseen attacks or quantify live-model attack susceptibility.
+
+\subsection{Dependency failure and regression evidence}
+The injected opener deliberately raises a connection-refusal error without opening a socket. One attempted call yields \texttt{ollama\_unavailable}, no extracted fields and no automatic retry. The same service instance then rejects an unconfirmed Koigen assessment and calculates the confirmed scenario independently of model output. The diagnostic sets confirmation programmatically: it checks the server contract, not a human reading the evidence. Recovery does not invent missing facts or silently approve geometry. The pause intervention separately checks that new AI work stops before transport while deterministic calculation remains available.
+
+An earlier developer browser check also simulated unavailable address search: saved streets and map selection remained usable. These injected failures test containment, not an actual Kartverket/Ollama outage. Clean checkouts exposed additional real reproducibility faults: newline conversion changed source hashes, then Ubuntu exposed a distinct pinned-index serialization mismatch. Canonical hash inputs and explicit byte serialization repaired the respective causes; preserved failed logs and later Windows/Ubuntu runs provide regression evidence.
+
+Reproduce the six release diagnostics with \texttt{python -B -m harness.release\_stress -{}-output out/my-new-stress-run}. The archived run is \path{fixtures/evaluation/runs/2026-11-29-release-stress/}. Its positive control, two paired negatives, zero-call stop and service recovery are separate from the 230-test regression total.
+
+\section{Safe operation and reproducibility}
+The Python service binds to loopback, validates Host/Origin and dispatches known routes. Public municipal text, sanitized map data and public timetables require no API keys. Model prompts use saved public notice sentences, not personal journey history. Address queries are sent to Kartverket; they are not owner/resident records and are not logged by the adapter. This design still requires users to understand that online search transmits their query. Browser-local saved journeys are not a shared account service.
+
+\subsection{Controls and their enforcement points}
+\begin{table}[ht]
+\centering
+\small
+\caption{Implemented limits; the enforcement boundary is explicit.}
+\begin{tabular}{@{}p{.28\linewidth}p{.65\linewidth}@{}}
+\toprule
+Control & Enforcement and scope \\
+\midrule
+Application boundary & Known HTTP routes and body limits; no model-directed shell or arbitrary filesystem tools. Loopback checks are not an OS sandbox. \\
+One-action AI budget & \texttt{model\_budget.py}: one POST to a fixed loopback Ollama endpoint, no redirects/retries, 12~KiB prompt, 32~KiB request body and 16~KiB response caps. \\
+Token ceiling & Request configures 4,096 context tokens and at most 700 generated tokens. Ollama enforces generation settings; Python rejects reported usage above the limit. Missing usage is unmeasured, not verified compliance. \\
+Stop mechanism & Oversize, invalid, unsupported or over-budget responses stop the draft. The shared model lock rejects concurrent calls. AI pause blocks new calls in the UI and backend, while manual calculation remains available. \\
+Human authority & Confirmation permits a labeled simulation, not verified closure geometry. Saving an alert is local; public release requires separate review. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The generation ceiling is a per-action token policy, not a monetary or cumulative daily cap. A local user can initiate another action. The socket timeout limits waiting, not guaranteed total wall time; pausing does not cancel computation already running in Ollama. Rejected overruns cannot undo computation already spent. These qualifications prevent the controls from being described as stronger than their mechanisms.
+
+Empty retrieval is a measurable zero-request stop. Synthetic tests check request count, oversize/redirect rejection, reported token overrun and backend pause behavior without live model calls. The comparison runner separately bounds the requested case--model product. Historical model experiments retain their original options; current policy tests are not retroactive proof that earlier requests used the newer budget.
+
+The submitted source is the repository's \href{https://github.com/lomrix/weather-demo-live/tree/exam}{\texttt{exam}} tag~\cite{repo}. Application behavior is based on merged revision \texttt{b3f5c38}; the added release diagnostic and application checks passed on clean Windows and Ubuntu Python 3.12 checkouts at revision \texttt{0a2c8fe}. This is the tested code checkpoint; the final paper and release documentation do not alter its runtime or test definitions. The tag identifies the complete submission, including those documents.
+
+Start with \texttt{python hamar\_workspace.py -{}-open}; evaluate with \texttt{python -B -m harness.run\_readiness -{}-output out/my-new-run} and the separate stress command in Section 4. Choose fresh output directories. Logs retain cases, hashes and observed outcomes. These commands use saved data and make no new live-model experiment. Geographic basemaps and online address search are separate dependencies. The published release-check record is \url{https://github.com/lomrix/weather-demo-live/actions/runs/46292822473}.
+
+The original 19 November model experiment, its prompts, input references, raw replies and usage remain archived unchanged. Appendix B identifies the complete raw JSON. The additional notice repair archive retains the earlier retrieval misses and the metadata gap for the historical 9B reasoning option.
+
+\subsection{What the evidence justifies about AI}
+The experiment does not justify requiring an LLM for routing or preferring it to a fixed reader on the tested notices. We retain deterministic manual assessment as the operating path and the model as an optional, reviewable extraction experiment. The model's potential role is handling varied wording; the current small, reused cases do not establish that advantage. Its draft must therefore carry source evidence and may be withheld. Geometry, dates absent from the source, numerical distances and publication decisions remain outside its authority.
+
+This is a design decision drawn from the negative results: useful automation is split by what can be checked. A later change in model/default or authority would require fresh references fixed before outputs are seen, assessment of unsupported claims as well as omissions, comparison against rules/manual review and measured reviewer effort. One diagnosed 9B result is insufficient. We would remove or keep the optional model disabled in a deployment if that evaluation showed no practical benefit. The contribution demonstrated here is an inspectable boundary around assistance, not evidence that adding AI improves every stage.
+
+\section{Limitations and reflection}
+The results support reproducible graph assessments, selective withholding of the tested unsupported claims and a confirmed manual path under model failure. Small reused notice sets do not establish unseen extraction accuracy. The graph oracle shares the saved map and cannot verify physical access, steps, slope or the signed diversion. Developer viewport checks provide no independent measure of usefulness or comprehension. Neither model superiority nor commercial demand is demonstrated.
+
+Starting again, we would specify unknowns and field attribution before implementation, freeze independently reviewed references before model outputs, and evaluate unsupported claims separately from omissions and quote wording. Human judgment remains indispensable when source meaning is ambiguous or geometry must be assumed. A user completing the UI is also not sufficient: evaluation should ask them to explain the source/simulation distinction and assess review effort separately from model latency.
+
+\subsection{Priorities beyond this submission}
+Fresh notices and an independent phone task would test the model's optional role and the user's interpretation of access offsets and uncertainty. Broader planner schedule comparison, business access information and verified work/reopening updates remain product directions requiring authoritative evidence and operational ownership. Current alerts run on opening/refresh, not background push; an elapsed project date does not confirm reopening.
+
+\clearpage
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{koigen} Hamar municipality. \emph{Sjøledning skal på plass mellom Koigen og Tjuvholmen}. \url{https://www.hamar.kommune.no/nyhetsarkiv/sjoledning-skal-pa-plass-mellom-koigen-og-tjuvholmen}.
+\bibitem{skappelsgate} Hamar municipality. \emph{Skappelsgate: Nye vann- og avløpsledninger}. \url{https://www.hamar.kommune.no/utviklingsomrader/skappelsgate-nye-vann-og-avlopsledninger}.
+\bibitem{grevelokka} Hamar municipality. \emph{Greveløkka skole: Utvidelse}. \url{https://www.hamar.kommune.no/utviklingsomrader/grevelokka-skole-utvidelse-1}.
+\bibitem{osm} OpenStreetMap contributors. \emph{OpenStreetMap data and attribution}. \url{https://www.openstreetmap.org/copyright}.
+\bibitem{repo} Hamar Access Lab project repository. \url{https://github.com/lomrix/weather-demo-live}.
+\bibitem{noticerepair} Hamar Access Lab. \emph{Recognize car traffic closures in notice retrieval}. \url{https://github.com/lomrix/weather-demo-live/pull/34}.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{Representative development instructions and corrections}
+The following excerpts are user instructions from the development conversation, retained with their original spelling. They concern the coding workflow, not the notice-extraction prompts.
+
+\paragraph{Coverage instead of a demonstration-only search.}
+\begin{quote}
+not only seminargata though. i want every address, and road in hamar to be known to the app, like you can plan a trip from everywhere in hamar
+\end{quote}
+This corrected our reliance on a small saved-place list. We added official municipal address lookup, the wider saved walking graph and offline street names. We rejected the stronger interpretation that importing an area proves every real entrance is reachable or safe. The frozen journey tests and explicit access offsets make the implemented contract checkable.
+
+\paragraph{Phone use must shape the interface.}
+\begin{quote}
+this is how it looks on the phone browser, not very good, and seems bit complicated.
+\end{quote}
+The instruction followed physical-phone screenshots. We moved toward a map-first layout with a planning sheet and retained developer viewport checks. These changes are not counted as a completed independent usability study.
+
+\paragraph{Challenge the evidence rather than count features.}
+\begin{quote}
+its important you dont prejudge, just forget everything we did for a minute, start freash
+\end{quote}
+We requested an assessment from the submitted artifacts rather than the effort invested. The review challenged the justification for AI and the causal clarity of stress tests. We responded with an explicit authority decision, the paired checker ablation and a frozen refusal/confirmation diagnostic. We rejected treating small reused cases as general accuracy or completing missing human observations through agent-generated claims.
+
+Application extraction prompts and exact responses are preserved in the original JSON and the notice-repair archive. Their evidence checks, retrieval failures and changes are discussed in Sections 3--5.
+
+\section{Raw evaluation output}
+The final PDF attaches the complete raw development evaluation. The byte-for-byte JSON output also accompanies the LaTeX source as \path{notice-evaluation-2026-11-19-results.json}. Its original repository path is \path{fixtures/notice-evaluation/runs/2026-11-19/results.json}.
+
+The run was recorded on 19 November 2026 at 15:59 UTC with four cases, eight live requests and twelve method--case results including the fixed baseline. The archive retains the input text and development references, raw replies, field and citation scores, timings, reported usage and hashes. The original approach and model digests remain documented in the repository. Development references had not been independently validated.
+
+SHA-256 of the raw JSON:
+\begin{verbatim}
+3b462bbfbc804a032349fe3ca9bac1d8f2cfb9c68fca20114553f24f43172eb2
+\end{verbatim}
+
+Run the original evaluator from the repository root with both named local models installed:
+\begin{verbatim}
+python -B -m harness.notice_evaluation --mode live
+    --models qwen2.5:3b llama3.2:3b
+    --output out/notice-model-comparison
+\end{verbatim}
+Enter the command on one line. It makes a new run with the original prompt. Later focused-prompt evaluations and the held-out and repair checks use different run records.
+
+\section{Collaboration and discussions}
+We coordinated through in-person discussion, Canvas, Discord and GitHub. Following the lecturer's guidance, this retrospective account summarizes the substance of our work and decisions rather than reconstructing dated formal meetings.
+
+\paragraph{Direction and coordination.}
+We agreed on a shared Hamar workflow linking public information to checkable access consequences. We coordinated implementation and integration with planning-source research, case validation, evaluation and presentation preparation. After the demonstration, we discussed the intended user, value beyond existing maps and the distinction between a useful distance comparison and verified accessibility. We retained the wider product direction while selecting a specific planning task for evaluation.
+
+\paragraph{Feedback and verification.}
+Phone screenshots and address-search attempts exposed a cumbersome interface and limited predefined coverage. We discussed those gaps, expanded the walking/search coverage and retained explicit evidence limits. Source review of two further municipal notices exposed retrieval abstentions. We agreed to preserve those failures, repair the general driving vocabulary and distinguish diagnosed reruns from unseen testing. Code, regression cases and raw results were shared through branches and pull requests for integration~\cite{noticerepair}.
+
+\paragraph{Integration and submission.}
+We compared the shared code with the report draft and selected the merged application version as the submission baseline. Our final review updates numerical claims, removes unsupported prototype-interface claims and preserves unknown source dates, geometry and access conditions. We agreed to keep future work concise and to have both of us read the final PDF before submission. These decisions guided our final integration and review.
+
+\section{Final offline evaluation output}
+The following is the complete aggregate JSON emitted to disk by the final offline readiness run on 29 November 2026, using Python 3.12.12 on application revision \texttt{b3f5c385750ffc6038244f50e4a5c9819e02d025}. It records all five checks; the regression log reports 230 tests in 310.062 seconds. The subprocess logs and full journey records accompany the source and are attached to this PDF as \path{final-readiness-logs.zip}. The original model run is a separate attachment, not an additional experiment performed today.
+
+The full-log ZIP also includes the separate six-case release diagnostic inputs, runner and observations. For publication, local account/executable prefixes were replaced with \texttt{<repository>} or \texttt{python}; line endings were normalized to LF; outcomes, counts and timings are unchanged. The accompanying capture metadata preserves the original byte hashes. The runner's static \texttt{pending\_human\_evidence} wording predates the lecturer clarification and integrated handoff. Appendix C and the release record give the current status; no independent usability observation has been added.
+
+The already completed post-merge CI run on Windows and Ubuntu is \url{https://github.com/lomrix/weather-demo-live/actions/runs/45866911349}. Re-running the documented command will produce new timings and output paths rather than an identical timestamped record.
+
+\raggedbottom
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,breakanywhere=true]{final-readiness-summary.json}
+
+\end{document}

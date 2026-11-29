@@ -1,49 +1,19 @@
-# Development checkpoint — 25 November 2026
+# Final release checkpoint — 29 November 2026
 
-## Completed and merged
+The final release is published through PR #35 and identified by the public
+annotated `exam` tag. The application derives from b3f5c38; its complete release
+code and six-case diagnostic passed Windows/Ubuntu CI at 0a2c8fe:
+https://github.com/lomrix/weather-demo-live/actions/runs/46292822473
 
-PR #32 was merged as `28527ac`; the feature branch was deleted remotely.
-The merged files matched tested commit `53e80ac`. PR and post-merge Ubuntu and
-Windows checks passed. A clean-copy run passed 230 tests, saved-data verifiers
-and 14/14 frozen journey cases. Original failures and repairs are preserved.
+The final paper/source under report/ uses 8 main-text pages and preserves raw
+model and offline evidence. The tag records the final commit's CI result and
+the exact PDF checksum. Do not move exam after the examination deadline.
 
-## Current local follow-up
+Independent user usefulness remains unmeasured. The lecturer's collaboration
+guidance is reflected honestly. Both students retain responsibility for reading
+and correcting the final report and completing Wiseflow submission. Group
+invitation acceptance was confirmed; candidate-number placement is not specified
+in the supplied brief and should follow Wiseflow's instructions.
 
-Branch: `feature/phone-review-walkthrough`. The user authorised one bounded
-save-and-commit step before stopping for the day. This follow-up adds a direct
-expandable View stops list beside the bus result, English/Norwegian labels,
-a 44 px summary target and bounded list scrolling. A 390 × 844 browser check
-covered B22's 39 stops, keyboard access and dark mode, without horizontal page
-overflow or observed JavaScript errors. Seventeen focused bus/static checks,
-JavaScript syntax and whitespace checks passed. It is not yet pushed or merged.
-The professor task sheet and blank observation record are in
-`docs/phone-review-walkthrough.md`. Developer checks are not a user study.
-
-## Resume next time
-
-1. Publish this saved follow-up through a PR and check CI before merging.
-2. Review the Overleaf draft against implemented features and preserved results.
-   That report-to-evidence review has not been completed in this stopping step.
-3. Obtain the teammate's actual experiment code, model settings and raw logs.
-4. Record an independent phone walkthrough; the observation sheet is still blank.
-5. Ask the professor on 26 November about missing meeting reports. No answer
-   has been received; never fabricate past meetings or human observations.
-6. Align the final paper/appendices and rehearse the exact submission version.
-   Create the immutable exam tag only when explicitly authorised.
-
-## Running and sharing
-
-Normal start: `python hamar_workspace.py --open`. The temporary shared preview
-was checked on 25 November, with shutdown scheduled for 26 November at 17:00
-Europe/Oslo. Its current URL/process information is kept in the local ChatGPT
-mirror's `.hamar-build/shared-preview.json`. Recheck it before reuse: the laptop
-must stay awake and online, and the sharing session must remain running.
-VS Code is not required. Local AI is disabled in that public preview.
-
-Keep unrelated/deferred items out of the follow-up commit: `.codex/`,
-`.python-version`, `hosted_preview.py`, `check_hosted_preview.py`,
-`docs/hosted-preview.md`, `hamar-compulsory-2-draft.pdf`.
-
-The user has limited daily usage and wants a completed stopping point, not a
-new long-running task. No grade, paid demand, complete physical access coverage,
-meeting evidence or unshared teammate result should be claimed as established.
+Unrelated local preview/configuration files are excluded from this release.
+Old temporary sharing links are not a submission artifact.

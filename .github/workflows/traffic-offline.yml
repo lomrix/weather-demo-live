@@ -27,11 +27,15 @@ jobs:
           python-version: '3.12'
       - name: Run frozen offline readiness evaluation
         run: python -B -m harness.run_readiness --output out/ci-readiness
+      - name: Run paired release stress diagnostics
+        run: python -B -m harness.release_stress --output out/ci-stress
       - name: Preserve complete readiness evidence
         if: always()
         uses: actions/upload-artifact@v7.0.2
         with:
           name: readiness-${{ matrix.os }}
-          path: out/ci-readiness
+          path: |
+            out/ci-readiness
+            out/ci-stress
           if-no-files-found: warn
           retention-days: 14

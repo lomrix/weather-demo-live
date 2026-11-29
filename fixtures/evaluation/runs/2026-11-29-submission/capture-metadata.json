@@ -1,0 +1,16 @@
+{
+  "tested_application_commit": "b3f5c385750ffc6038244f50e4a5c9819e02d025",
+  "python": "3.12.12",
+  "mode": "offline; zero new model experiments",
+  "source_log_sha256_before_path_normalization": {
+    "bus-collection.log": "ce87578ab2ab00baaab9d88c235bd07307acce89de088c6fc2e7eed2079beff4",
+    "coverage.log": "df7a533ecdd5944aeb8de7d31ab4ac1759478753859114568e267ea4ea1502b2",
+    "regression.log": "58ceddb56501443009bdef25a2bbeecd0087821e8da18ac2b6fcf0eefe17e607",
+    "summary.json": "96ad9477114ee80c8d36dddac07f5b38e9c7e44cb45fe2d421fb2fa5c1a77cbd",
+    "traffic.log": "0b1acc83dfd62d49a4364352705745cd095c4db1182565bfbc7309bf5aedbb93",
+    "journeys/results.json": "e8d202c287818bec70d9ea8f8f51c1a001b3fe584d4a554d7fba966a16b05546",
+    "journeys/summary.md": "1ec83637fd49d2ecdcdcf6788bb69d6fcdd8bd7cf032b6ecad7e74fd4e6bff6f"
+  },
+  "publication_transform": "Local account/executable prefixes replaced with <repository> or python; line endings normalized to LF. Outcomes, counts and timings unchanged. Original logs retained locally under out/submission-2026-11-29.",
+  "ci_url": "https://github.com/lomrix/weather-demo-live/actions/runs/45866911349"
+}

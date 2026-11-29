@@ -1,3 +1,5 @@
 # Preserve pinned map and evaluation bytes across platforms.
 fixtures/maps/hamar-municipality*.json -text whitespace=cr-at-eol
 fixtures/evaluation/** -text whitespace=cr-at-eol
+report/*.json -text whitespace=cr-at-eol
+harness/release_stress.py -text
