@@ -3,3 +3,6 @@ __pycache__/
 .env
 out/
 .claude/settings.local.json
+
+# Exam report and editable source stay local for separate Wiseflow submission.
+/report/

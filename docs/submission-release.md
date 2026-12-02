@@ -6,8 +6,10 @@ Application main: `b3f5c385750ffc6038244f50e4a5c9819e02d025`.
 PR #33 adds the direct bus stop list; PR #34 adds the biltrafikk retrieval fix
 and archived experiment evidence. Both are merged. This packaging step changes
 the paper, evidence and documentation, plus a separate frozen stress runner and CI step; it adds no application features.
-The annotated `exam` tag identifies the complete release, records final CI and
-the PDF checksum, and must remain unchanged after the examination deadline.
+The annotated `exam` tag identifies the code and evaluation-evidence release,
+records final CI, and must remain unchanged after the examination deadline.
+The report PDF and editable source are retained locally for separate Wiseflow
+submission rather than distributed in the current public code checkout.
 
 ## Final evidence
 
@@ -66,6 +68,29 @@ No independent user observation was available and none was fabricated.
 
 The user explicitly instructed completion of the release on 29 November.
 The final additions are published through PR #35. Report-only release references
-are finalized against verified code checkpoint 0a2c8fe. The public annotated
-exam tag records the final merge commit, its CI proof and exact PDF checksum.
+are finalized against verified code checkpoint 0a2c8fe. The original public annotated
+exam tag recorded that merge commit, its CI proof and PDF checksum. The
+2 December code-only release below supersedes that packaging decision.
 No Wiseflow upload, declaration or final submission has been made by the agent.
+
+## Editorial correction — 2 December 2026
+
+The full paper was checked again against the actual submitted Compulsory 2
+(5 November, `8e8acad`), the exam brief, implementation and archived outputs.
+Section 2.1 had incorrectly described an older bus-briefing draft; it now
+describes the submitted walking skeleton, continuity and actual departures.
+Unfinished planned evaluations and the distinction between withheld fields
+and a stopped draft are explicit. The application, tests and historical
+records are unchanged. The previous published PDF is retained in Git history.
+The students’ submission copy adds candidate numbers locally. The public
+checkout contains no report PDF or editable report source.
+
+## Code-only public release - 2 December 2026
+
+At the students' request, the current public checkout and `exam` tag exclude
+the report PDF, LaTeX source, report template/build script and duplicate
+report-bundled evidence. Local report files and the candidate-numbered
+submission PDF are preserved. Original raw evidence remains in `fixtures/`
+and `evidence/`, with evaluation runners and reproduction instructions intact.
+No application or test implementation changed. Git history retains the earlier
+report-bearing commits; this is not a history rewrite.

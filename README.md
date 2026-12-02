@@ -64,10 +64,12 @@ a closure. Python validates source quotations and enforces request/size bounds;
 Ollama receives context/generation ceilings. The AI pause blocks new requests,
 not in-flight server computation. See [safety and scope](docs/exam-readiness.md).
 
-## Paper, evidence and context
+## Evidence and context
 
-- [White paper and editable source](report/README.md): students must review the
-  final PDF and source interpretations before submitting.
+The exam report is submitted separately through Wiseflow; the PDF and its
+editable source are not included in this checkout. The application, context
+files, test cases and raw evaluation evidence remain available below.
+
 - [Final readiness evidence](fixtures/evaluation/runs/2026-11-29-submission/README.md).
 - [Paired stress observations](fixtures/evaluation/runs/2026-11-29-release-stress/summary.md).
 - [Municipal graph/source policy](docs/municipal-walking-coverage.md) and

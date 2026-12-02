@@ -1,4 +1,4 @@
-# Final requirements and grading audit — 29 November 2026
+# Final requirements and grading audit — corrected 2 December 2026
 
 This audit uses the supplied KIUA-2003 exam brief, the lecturer clarification
 reported by the group, the delivered source and the final offline logs. It is
@@ -25,12 +25,12 @@ it does not turn software checks into independent physical or user validation.
 | Secrets kept out of prompts/repository/logs | Met for evaluated path | Public sources/local Ollama need no API keys; context instructions forbid credential reads. Published final logs normalize local account path prefixes and record the transformation. No claim that instructions alone enforce every developer-process permission. |
 | Per-run token or cost budget and enforcement | Met with limits | §5: one-request action; byte caps; 4096 context/≤700 generation settings; Python rejects reported overruns. Ollama token enforcement and already-spent/unreported-usage limits disclosed. Not a daily or monetary cap. |
 | Human publication/review gates | Implemented; final human action pending | Confirmation before modeled Koigen impact; alerts local; release needs students' review. No automatic Wiseflow submission or declaration. |
-| Measurable kill condition and mechanism | Met | Empty retrieval gives zero requests; invalid/oversize/unsupported/over-budget responses stop draft; backend pause rejects new AI work. In-flight cancellation not promised. |
+| Measurable kill condition and mechanism | Met | Empty retrieval gives zero requests; invalid/oversize/over-budget responses stop the draft; unsupported fields are withheld; backend pause rejects new AI work. In-flight cancellation not promised. |
 | Two deliberate perturbation classes | Met within saved evidence | §4 paired checker ablation (two negatives plus supported control), empty retrieval, injected model refusal and backend pause; six frozen diagnostics passed without live requests. Known cases are not called unseen or general safety accuracy. |
 | Trace causal propagation and repair/containment | Met | §4 causal table connects the exact intervention, weakened comparator/failure path, production mechanism and recorded outcome. The refusal experiment executes the failed draft, confirmation rejection and manual route in one service instance. §3 also retains the endpoint repair. |
 | Demonstrate repairs hold | Met | Final suite, saved-response replay, frozen before/after journeys and Windows/Ubuntu CI. No resistance claim beyond tested cases. |
 | Demonstration and its feedback addressed | Met based on supplied presentation/history | §3.3 identifies user/value feedback, stroller example and limits of distance/accessibility evidence; later evaluation is distinguished from presentation-time scope. |
-| Revise Compulsory 2 and justify departures | Met after audit correction | §2.1 now matches the saved bus-briefing draft, not only the parallel notice pilot. Checked fact selection evolves into source extraction and access simulation; recurring reliability improvement remains unproved. |
+| Revise Compulsory 2 and justify departures | Corrected against actual submission | §2.1 now uses the submitted 5 November walking-access paper and checkpoint `8e8acad`. Saved OSM, Python routing, reviewed closures, local Ollama and browser comparison continue. The main evaluated AI task changes from mitigation selection to source extraction; unfinished reviewer/site/timeout evaluations are disclosed. The previous audit wrongly used the older bus-briefing draft. |
 | Architecture/context/stages/autonomy as built | Met | §2: distinct coding-agent versus runtime authority, durable AGENTS/SPEC context, focused sentences/schema, recall trade-off, automatic stages. Active context and README now precede separately labelled historical components. |
 | Reflection on better specification and human judgment | Met | §6: unknowns/attribution first, semantic references, fresh notices, review time and human interpretation of unmappable source claims. |
 | Public repository URL | Met | Paper references public lomrix/weather-demo-live repository; public API access verified. |
@@ -78,3 +78,12 @@ group confirmed none is available today. Usefulness remains a hypothesis, not a
 requirement marked passed by prose. The code/diagnostic checkpoint passed both remote jobs: https://github.com/lomrix/weather-demo-live/actions/runs/46292822473.
 The completed annotated exam tag records final publication verification. Human
 editorial responsibility and actual Wiseflow submission remain with the students.
+
+## Correction audit — 2 December 2026
+
+The actual submitted Compulsory 2 PDF, supplied by the group, supersedes the
+older 27 October bus-briefing draft as the historical baseline. The earlier
+assessment of §2.1 was wrong. The corrected PDF and detailed claim-by-claim audit are retained locally for
+the students. The report and editable source are submitted separately through
+Wiseflow and are not part of the public code checkout.
+This correction does not establish independent usefulness or guarantee a grade.
